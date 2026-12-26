@@ -1,0 +1,72 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id             String     @id    @default(cuid())
+  clerkUserId    String    @unique
+  name           String?
+  email          String    @unique
+  createdAt      DateTime    @default(now())
+  memberShips    OrganizatioMember[]
+  documents      Document[]
+  @@map("users")
+}
+
+
+model Organization {
+  id             String     @id    @default(cuid())
+  clerkOrgrId    String    @unique
+  name           String?
+  slug           String    @unique
+  createdAt      DateTime    @default(now())
+
+  memberShips    OrganizatioMember[]
+  documents      Document[]
+  @@map("organizations")
+}
+
+
+model OrganizatioMember {
+  id                String     @id    @default(cuid())
+  organizationId    String
+  userId            String
+  role              String    @default("member")
+  organiation       Organization      @relation(fields: [organizationId], references: [id])
+  user              User    @relation(fields: [userId], references: [id])
+
+  @@unique([organizationId, userId])
+  @@map("organization member")
+}
+
+
+model Document {
+  id             String     @id    @default(cuid())
+  name           String?
+  content        String?
+  fileUrl        String?
+  fileSize       Int?
+  fileType       String?
+  aiSummery      String?
+  aiKeywords     String[]
+  sentiment      String?
+  organizationId    String
+  userId           String
+
+  organiation    Organization @relation(fields: [organizationId], references: [id])
+  user           User    @relation(fields: [userId], references: [id])
+
+  createdAt    DateTime   @default(now())
+
+  @@map("documents")
+}
