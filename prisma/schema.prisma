@@ -13,6 +13,8 @@ datasource db {
 }
 
 model User {
+  // cuid ქმნის უნიკალურ აიდს
+  // @id -> primary ket
   id             String     @id    @default(cuid())
   clerkUserId    String    @unique
   name           String?
