@@ -4,6 +4,8 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/common/header";
 import Footer from "@/components/common/footer";
+import { Suspense } from "react";
+import UserSync from "@/components/common/user-sync";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -12,17 +14,26 @@ export const metadata: Metadata = {
   description: "Analyze and collaboration on documents with gemini AI",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
     <ClerkProvider>
       <html lang="en" suppressHydrationWarning>
         <body className={inter.className}>
           <div className="min-h-screen flex flex-col">
-            {/* Header */}
-            <Header />
-            {/* Main */}
-            <main className="">{children}</main>
-            {/* Footer */}
+            <Suspense fallback={null}>
+              <UserSync />
+            </Suspense>
+
+            <Suspense fallback={null}>
+              <Header />
+            </Suspense>
+
+            <main className="flex-1">{children}</main>
+
             <Footer />
           </div>
         </body>
