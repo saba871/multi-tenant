@@ -13,62 +13,56 @@ datasource db {
 }
 
 model User {
-  // cuid ქმნის უნიკალურ აიდს
-  // @id -> primary ket
-  id             String     @id    @default(cuid())
-  clerkUserId    String    @unique
-  name           String?
-  email          String    @unique
-  createdAt      DateTime    @default(now())
-  memberShips    OrganizatioMember[]
-  documents      Document[]
+  id          String               @id @default(cuid())
+  clerkUserId String               @unique
+  name        String?
+  email       String               @unique
+  createdAt   DateTime             @default(now())
+  memberships OrganizationMember[]
+  documents   Document[]
+
   @@map("users")
 }
 
-
 model Organization {
-  id             String     @id    @default(cuid())
-  clerkOrgrId    String    @unique
-  name           String?
-  slug           String    @unique
-  createdAt      DateTime    @default(now())
+  id          String               @id @default(cuid())
+  clerkOrgId  String               @unique
+  name        String?
+  slug        String               @unique
+  createdAt   DateTime             @default(now())
+  memberships OrganizationMember[]
+  documents   Document[]
 
-  memberShips    OrganizatioMember[]
-  documents      Document[]
   @@map("organizations")
 }
 
-
-model OrganizatioMember {
-  id                String     @id    @default(cuid())
-  organizationId    String
-  userId            String
-  role              String    @default("member")
-  organiation       Organization      @relation(fields: [organizationId], references: [id])
-  user              User    @relation(fields: [userId], references: [id])
+model OrganizationMember {
+  id             String       @id @default(cuid())
+  organizationId String
+  userId         String
+  role           String       @default("member")
+  organization   Organization @relation(fields: [organizationId], references: [id])
+  user           User         @relation(fields: [userId], references: [id])
 
   @@unique([organizationId, userId])
-  @@map("organization member")
+  @@map("organization_members")
 }
 
-
 model Document {
-  id             String     @id    @default(cuid())
+  id             String       @id @default(cuid())
   name           String?
   content        String?
   fileUrl        String?
   fileSize       Int?
   fileType       String?
-  aiSummery      String?
+  aiSummary      String?
   aiKeywords     String[]
   sentiment      String?
-  organizationId    String
-  userId           String
-
-  organiation    Organization @relation(fields: [organizationId], references: [id])
-  user           User    @relation(fields: [userId], references: [id])
-
-  createdAt    DateTime   @default(now())
+  organizationId String
+  userId         String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+  user           User         @relation(fields: [userId], references: [id])
+  createdAt      DateTime     @default(now())
 
   @@map("documents")
 }
