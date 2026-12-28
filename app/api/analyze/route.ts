@@ -22,7 +22,7 @@ export async function POST(request: Request) {
       );
     }
     // find doc
-    const document = prisma.document.findFirst({
+    const document = await prisma.document.findFirst({
       where: {
         id: documentId,
         organization: {
