@@ -6,6 +6,7 @@ import Header from "@/components/common/header";
 import Footer from "@/components/common/footer";
 import { Suspense } from "react";
 import UserSync from "@/components/common/user-sync";
+import { Toaster } from "sonner";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -35,6 +36,7 @@ export default function RootLayout({
             <main className="flex-1">{children}</main>
 
             <Footer />
+            <Toaster position="top-right" richColors />
           </div>
         </body>
       </html>
