@@ -18,10 +18,7 @@ import { toast } from "sonner";
 import { allowedTypes } from "@/app/data/data";
 import { DocumentUploadDialogProps } from "@/types";
 
-export function DocumentUploadDialog({
-  onUploadSuccess,
-  trigger,
-}: DocumentUploadDialogProps) {
+export function DocumentUploadDialog({ onUploadSuccess, trigger }: DocumentUploadDialogProps) {
   const { organization } = useOrganization();
   const { user } = useUser();
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -43,9 +40,7 @@ export function DocumentUploadDialog({
     }
 
     if (!allowedTypes.includes(file.type)) {
-      toast.error(
-        "File type not supported. Please upload .txt, .pdf, .doc, .docx, or .md files",
-      );
+      toast.error("File type not supported. Please upload .txt, .pdf, .doc, .docx, or .md files");
       return;
     }
 
@@ -126,16 +121,12 @@ export function DocumentUploadDialog({
       <DialogContent className="sm:max-w-125">
         <DialogHeader>
           <DialogTitle>Upload Document</DialogTitle>
-          <DialogDescription>
-            Upload a file or enter text content for analysis
-          </DialogDescription>
+          <DialogDescription>Upload a file or enter text content for analysis</DialogDescription>
         </DialogHeader>
 
         <div className="space-y-4">
           <div>
-            <label className="block text-sm font-medium mb-2">
-              Document Name *
-            </label>
+            <label className="block text-sm font-medium mb-2">Document Name *</label>
             <Input
               placeholder="Enter document name"
               value={documentName}
@@ -145,9 +136,7 @@ export function DocumentUploadDialog({
           </div>
 
           <div>
-            <label className="block text-sm font-medium mb-2">
-              Upload File
-            </label>
+            <label className="block text-sm font-medium mb-2">Upload File</label>
             <div className="border-2 border-dashed rounded-lg p-6 text-center">
               <input
                 type="file"
@@ -192,11 +181,7 @@ export function DocumentUploadDialog({
         </div>
 
         <DialogFooter>
-          <Button
-            variant="outline"
-            onClick={() => setIsOpen(false)}
-            disabled={isUploading}
-          >
+          <Button variant="outline" onClick={() => setIsOpen(false)} disabled={isUploading}>
             Cancel
           </Button>
           <Button

@@ -1,16 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useOrganization, useUser } from "@clerk/nextjs";
-import { Button } from "@/components/ui/button";
-import ReactMarkdown from "react-markdown";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { useOrganization } from "@clerk/nextjs";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { FileText, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { DocumentUploadDialog } from "@/components/document/document-upload-dialog";
@@ -24,20 +16,15 @@ export default function DocumentsPage() {
   const [documents, setDocuments] = useState<Document[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isAnalyzing, setIsAnalyzing] = useState<string | null>(null);
-  const [expandedSummaries, setExpandedSummaries] = useState<Set<string>>(
-    new Set(),
-  );
-  const [selectedAnalysisType, setSelectedAnalysisType] =
-    useState<AnalysisType>("summary");
+  const [expandedSummaries, setExpandedSummaries] = useState<Set<string>>(new Set());
+  const [selectedAnalysisType, setSelectedAnalysisType] = useState<AnalysisType>("summary");
 
   // Fetch documents
   const fetchDocuments = async () => {
     if (!organization) return;
     setIsLoading(true);
     try {
-      const response = await fetch(
-        `/api/documents?organizationId=${organization.id}`,
-      );
+      const response = await fetch(`/api/documents?organizationId=${organization.id}`);
       if (response.ok) {
         const data = await response.json();
         setDocuments(data.documents);
@@ -83,14 +70,11 @@ export default function DocumentsPage() {
       });
 
       if (response.ok) {
-        const data = await response.json();
         const analysisTypeLabel = analysisTypes.find(
           (type) => type.value === selectedAnalysisType,
         )?.label;
 
-        toast.success(
-          `${analysisTypeLabel || "Document"} analysis completed successfully!`,
-        );
+        toast.success(`${analysisTypeLabel || "Document"} analysis completed successfully!`);
         fetchDocuments(); // Refresh to show analysis
 
         // Expand the summary for the newly analyzed document
@@ -134,9 +118,7 @@ export default function DocumentsPage() {
       <div className="flex justify-between items-center">
         <div>
           <h1 className="text-3xl font-bold">Documents</h1>
-          <p className="text-gray-600">
-            Upload and analyze documents in {organization?.name}
-          </p>
+          <p className="text-gray-600">Upload and analyze documents in {organization?.name}</p>
         </div>
 
         {/* Upload Dialog */}
@@ -168,12 +150,7 @@ export default function DocumentsPage() {
             <CardContent className="pt-6">
               <div className="text-center">
                 <div className="text-3xl font-bold">
-                  {formatFileSize(
-                    documents.reduce(
-                      (acc, doc) => acc + (doc.fileSize || 0),
-                      0,
-                    ),
-                  )}
+                  {formatFileSize(documents.reduce((acc, doc) => acc + (doc.fileSize || 0), 0))}
                 </div>
                 <p className="text-sm text-gray-500">Total Size</p>
               </div>
@@ -187,9 +164,7 @@ export default function DocumentsPage() {
         <CardHeader>
           <CardTitle>
             Documents ({documents.length})
-            {isLoading && (
-              <Loader2 className="h-4 w-4 inline ml-2 animate-spin" />
-            )}
+            {isLoading && <Loader2 className="h-4 w-4 inline ml-2 animate-spin" />}
           </CardTitle>
           <CardDescription>
             {documents.filter((d) => d.aiSummary).length} analyzed •{" "}

@@ -3,22 +3,8 @@ import { redirect, notFound } from "next/navigation";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import {
-  FileText,
-  Users,
-  ArrowRight,
-  Sparkles,
-  Upload,
-  CheckCircle2,
-  Clock,
-} from "lucide-react";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { FileText, Users, ArrowRight, Sparkles, Upload, CheckCircle2, Clock } from "lucide-react";
 
 export const instant = false;
 
@@ -28,9 +14,7 @@ interface OrgDashboardPageProps {
   }>;
 }
 
-export default async function OrgDashboardPage({
-  params,
-}: OrgDashboardPageProps) {
+export default async function OrgDashboardPage({ params }: OrgDashboardPageProps) {
   const { userId } = await auth();
   if (!userId) {
     redirect("/sign-in");
@@ -110,9 +94,7 @@ export default async function OrgDashboardPage({
               <div className="text-3xl font-bold tracking-tight">
                 {organization._count.documents}
               </div>
-              <p className="text-xs text-muted-foreground mt-1">
-                Uploaded in this workspace
-              </p>
+              <p className="text-xs text-muted-foreground mt-1">Uploaded in this workspace</p>
             </div>
             <Link
               href={`/${orgSlug}/documents`}
@@ -138,9 +120,7 @@ export default async function OrgDashboardPage({
               <div className="text-3xl font-bold tracking-tight">
                 {organization._count.memberships}
               </div>
-              <p className="text-xs text-muted-foreground mt-1">
-                Active collaborators
-              </p>
+              <p className="text-xs text-muted-foreground mt-1">Active collaborators</p>
             </div>
             <Link
               href={`/${orgSlug}/team`}
@@ -166,9 +146,7 @@ export default async function OrgDashboardPage({
               <div className="text-3xl font-bold tracking-tight text-emerald-600 dark:text-emerald-400">
                 {analyzedDocsCount}
               </div>
-              <p className="text-xs text-muted-foreground mt-1">
-                Documents with AI summaries
-              </p>
+              <p className="text-xs text-muted-foreground mt-1">Documents with AI summaries</p>
             </div>
             <Link
               href={`/${orgSlug}/documents`}
@@ -186,9 +164,7 @@ export default async function OrgDashboardPage({
         <CardHeader className="flex flex-row items-center justify-between">
           <div>
             <CardTitle>Recent Documents</CardTitle>
-            <CardDescription className="mt-1">
-              Latest uploads in {orgName}
-            </CardDescription>
+            <CardDescription className="mt-1">Latest uploads in {orgName}</CardDescription>
           </div>
           {organization.documents.length > 0 && (
             <Link href={`/${orgSlug}/documents`}>
@@ -207,8 +183,8 @@ export default async function OrgDashboardPage({
               </div>
               <h3 className="font-semibold text-base mb-1">No documents yet</h3>
               <p className="text-sm text-muted-foreground max-w-sm mb-5">
-                Upload your first document to start generating AI summaries and
-                insights for your team.
+                Upload your first document to start generating AI summaries and insights for your
+                team.
               </p>
               <Link href={`/${orgSlug}/documents`}>
                 <Button className="gap-2">
@@ -250,10 +226,7 @@ export default async function OrgDashboardPage({
                       </div>
                     </div>
 
-                    <Link
-                      href={`/${orgSlug}/documents`}
-                      className="shrink-0 ml-4"
-                    >
+                    <Link href={`/${orgSlug}/documents`} className="shrink-0 ml-4">
                       <Button variant="ghost" size="sm">
                         View
                         <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
